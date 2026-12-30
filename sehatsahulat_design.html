@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SehatSahulat – Mobile App (360×800)</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&family=Noto+Naskh+Arabic:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--t9:#064E3B;--t8:#0F5C54;--t7:#0F766E;--t6:#0D9488;--t1:#CCFBF1;--t0:#F0FDFA;--ink:#0F172A;--s7:#334155;--s5:#64748B;--s2:#E2E8F0;--s1:#F1F5F9;--sf:#F8FAFC;--red:#DC2626;--red7:#991B1B;--red1:#FEE2E2;--am:#B45309;--am1:#FEF3C7;--gr:#16A34A;--bg:#E4ECEF;--bar:#fff;--barink:#0F172A}
+@media (prefers-color-scheme:dark){:root{--bg:#0b1517;--bar:#16262a;--barink:#e2e8f0}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:var(--bg);color:var(--ink);display:flex;flex-direction:column;align-items:center;padding:14px 10px 28px}
+.studio{width:100%;max-width:760px;background:var(--bar);color:var(--barink);border-radius:16px;padding:10px 12px;margin-bottom:12px}
+.studio h1{font-size:14px;margin:0 0 8px;font-weight:800}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px}
+.tabs button{flex:none;min-height:40px;border:1px solid var(--s2);background:transparent;color:inherit;font:600 12px inherit;font-family:inherit;padding:0 12px;border-radius:10px;cursor:pointer}
+.tabs button.on{background:var(--t7);border-color:var(--t7);color:#fff}
+.ic{display:inline-flex;width:var(--s,20px);height:var(--s,20px);flex:none}
+.ic svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.dev{width:360px;height:800px;max-width:100%;background:var(--sf);color:var(--ink);border-radius:28px;box-shadow:0 18px 40px rgba(15,23,42,.28);overflow:hidden;position:relative;display:flex;flex-direction:column}
+@media(max-width:380px){body{padding:0}.studio{border-radius:0}.dev{border-radius:0;height:calc(100vh - 100px)}}
+.ur{font-family:'Noto Nastaliq Urdu',serif;line-height:2}.ps{font-family:'Noto Naskh Arabic',serif;line-height:1.8}
+.flow{position:absolute;inset:0;z-index:5;display:none;flex-direction:column;background:var(--sf)}.flow.on{display:flex}
+.btn{min-height:56px;border-radius:14px;font:700 14px inherit;font-family:inherit;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;border:1.5px solid transparent;padding:0 12px;width:100%}
+.btn:active{transform:scale(.98)}.bp{background:var(--t7);color:#fff;box-shadow:0 6px 14px rgba(15,118,110,.25)}.bo{background:#fff;border-color:var(--s2);color:var(--s7)}.bd{background:var(--ink);color:#fff}
+.bd.rec{background:var(--red);animation:pl 1.4s infinite}@keyframes pl{0%{box-shadow:0 0 0 0 rgba(220,38,38,.45)}70%{box-shadow:0 0 0 10px transparent}}
+@media(prefers-reduced-motion:reduce){.bd.rec,.load i{animation:none!important}}
+:focus-visible{outline:3px solid var(--t6);outline-offset:2px}
+.in{width:100%;min-height:56px;border:1.5px solid var(--s2);border-radius:14px;padding:0 14px;font:500 14px inherit;font-family:inherit;background:#fff;color:var(--ink)}
+textarea.in{padding:12px 14px;min-height:80px;resize:none;margin-top:10px}
+.pill{font-size:11px;font-weight:700;padding:5px 10px;border-radius:99px;white-space:nowrap;display:inline-flex;align-items:center;gap:5px}
+.pt{background:var(--t1);color:var(--t8)}.pr{background:var(--red1);color:var(--red7)}.pa{background:var(--am1);color:var(--am)}.pn{background:#DBEAFE;color:#1E40AF}
+.lang{display:flex;background:var(--s1);padding:2px;border-radius:12px;border:1px solid var(--s2)}
+.lang button{min-width:40px;min-height:40px;border:0;background:transparent;font:700 12px inherit;font-family:inherit;border-radius:10px;color:var(--s7);cursor:pointer}.lang button.on{background:#fff;color:var(--t7);box-shadow:0 1px 4px rgba(0,0,0,.12)}
+/* splash */
+#splash{background:linear-gradient(160deg,var(--t9),var(--t7) 55%,var(--t6));color:#fff;align-items:center;justify-content:center;text-align:center;padding:30px}
+.mark{width:96px;height:96px;border-radius:28px;background:#fff;color:var(--t7);display:grid;place-items:center;box-shadow:0 14px 30px rgba(0,0,0,.25)}
+#splash h1{font-size:30px;margin:20px 0 2px;font-weight:800;letter-spacing:-.02em}#splash .ur{font-size:20px;opacity:.95}#splash p{font-size:13px;opacity:.85;margin:10px 0 0}
+.load{width:120px;height:4px;background:rgba(255,255,255,.25);border-radius:4px;margin-top:40px;overflow:hidden}.load i{display:block;height:100%;width:40%;background:#fff;border-radius:4px;animation:ld 1.2s ease-in-out infinite}@keyframes ld{0%{margin-left:-40%}100%{margin-left:100%}}
+/* onboarding */
+.ob-top{display:flex;justify-content:space-between;align-items:center;padding:14px 16px 0}
+.skip{min-height:44px;border:0;background:none;color:var(--s5);font:700 13px inherit;font-family:inherit;cursor:pointer}
+.slide{display:none;flex:1;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 28px}.slide.on{display:flex}
+.art{width:220px;height:220px;border-radius:50%;background:var(--t0);display:grid;place-items:center;position:relative;margin-bottom:28px}
+.art .big{width:104px;height:104px;border-radius:30px;background:var(--t7);color:#fff;display:grid;place-items:center;box-shadow:0 12px 24px rgba(15,118,110,.3)}
+.art .sm{position:absolute;width:52px;height:52px;border-radius:16px;background:#fff;color:var(--t7);display:grid;place-items:center;box-shadow:0 6px 14px rgba(15,23,42,.12)}
+.slide h2{font-size:23px;line-height:1.2;margin:0 0 10px;font-weight:800}.slide p{font-size:14px;line-height:1.55;color:var(--s5);margin:0}
+.ob-bot{padding:16px 20px 24px}.dots{display:flex;gap:6px;justify-content:center;margin-bottom:16px}.dots i{width:8px;height:8px;border-radius:8px;background:var(--s2)}.dots i.on{width:24px;background:var(--t7)}
+/* auth */
+.auth{padding:28px 22px;flex:1;display:flex;flex-direction:column;overflow-y:auto}
+.auth h2{font-size:26px;font-weight:800;margin:20px 0 6px}.auth .sub{font-size:14px;color:var(--s5);line-height:1.5;margin:0 0 22px}
+.phone{display:flex;gap:8px}.phone .cc{min-width:76px;display:flex;align-items:center;justify-content:center;gap:6px;border:1.5px solid var(--s2);border-radius:14px;background:#fff;font-weight:700;font-size:14px}
+.or{display:flex;align-items:center;gap:10px;color:var(--s5);font-size:12px;margin:16px 0}.or:before,.or:after{content:"";flex:1;height:1px;background:var(--s2)}
+.safe{display:flex;gap:10px;align-items:flex-start;background:var(--t0);border:1px solid var(--t1);color:var(--t8);border-radius:14px;padding:12px;font-size:12.5px;line-height:1.45;font-weight:600;margin-top:auto}
+.otp{display:flex;gap:10px;justify-content:center;margin:6px 0 16px}.otp input{width:60px;height:64px;text-align:center;font:800 26px inherit;font-family:inherit;border:1.5px solid var(--s2);border-radius:14px;background:#fff;color:var(--ink)}.otp input:focus{border-color:var(--t7)}
+/* shell */
+.shell{display:none;flex:1;flex-direction:column;min-height:0}.shell.on{display:flex}
+.hdr{background:#fff;padding:8px 10px;display:flex;align-items:center;justify-content:space-between;gap:6px;border-bottom:1px solid var(--s2)}
+.brand{display:flex;gap:7px;align-items:center;font-weight:800;font-size:14px;color:var(--t8)}.logo{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--t7),var(--t6));color:#fff;display:grid;place-items:center}
+.sos{min-height:44px;min-width:62px;background:var(--red);color:#fff;border:0;border-radius:12px;padding:0 10px;font:800 13px inherit;font-family:inherit;display:flex;align-items:center;gap:5px;justify-content:center;cursor:pointer;box-shadow:0 4px 12px rgba(220,38,38,.3)}
+.scr{display:none;flex:1;overflow-y:auto;padding:14px}.scr.on{display:block}
+.hero{background:linear-gradient(145deg,var(--t8),var(--t7) 60%,var(--t6));color:#fff;border-radius:20px;padding:16px;margin-bottom:12px}
+.hero h2{margin:12px 0 4px;font-size:22px;line-height:1.2;font-weight:800}.hero p{margin:0;font-size:13px;opacity:.92;line-height:1.5}
+.priv{display:inline-flex;align-items:center;gap:7px;background:#fff;color:var(--t8);border-radius:10px;padding:8px 11px;font-size:12.5px;font-weight:800}
+.card{background:#fff;border:1px solid var(--s2);border-radius:18px;padding:14px;margin-bottom:12px;box-shadow:0 2px 8px rgba(15,23,42,.05)}
+.cl{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:10px}.cl h3{margin:0;font-size:14px;font-weight:700;display:flex;align-items:center;gap:8px}
+.n{width:24px;height:24px;border-radius:8px;background:var(--t0);color:var(--t7);font-size:12px;font-weight:800;display:grid;place-items:center}
+.dz{border:1.5px dashed #5EEAD4;background:var(--t0);border-radius:14px;padding:16px;text-align:center;cursor:pointer;color:var(--t7)}.dz strong{display:block;font-size:13.5px;color:var(--ink);margin-top:6px}.dz span{font-size:12px;color:var(--s5)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.two .btn{font-size:13px}
+.g2{display:grid;grid-template-columns:84px 1fr;gap:8px;margin-bottom:8px}
+.sh{margin:16px 2px 8px;font-size:13px;font-weight:800;color:var(--s5)}
+.sm{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#fff;border:1px solid var(--s2);border-radius:16px;padding:12px;margin-bottom:8px;cursor:pointer;min-height:60px}
+.sm .l{display:flex;gap:10px;align-items:center}.sm .bx{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;flex:none}
+.sm strong{display:block;font-size:13px}.sm .d{font-size:11.5px;color:var(--s5)}
+.em{background:linear-gradient(165deg,#7F1D1D,#B91C1C 45%,#DC2626)!important;color:#fff}
+.em h2{font-size:25px;line-height:1.15;margin:12px 0 6px;font-weight:800}
+.lb{background:rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.15);border-radius:14px;padding:10px 12px;margin-top:8px;font-size:15px;font-weight:700}
+.call{min-height:68px;background:#fff;color:var(--red7);font-size:18px;font-weight:800;border-radius:18px;margin-top:14px}
+.erb{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.8);color:#fff;margin-top:10px;border-radius:16px}
+.ck{background:#fff;color:var(--ink);border-radius:16px;padding:14px;margin-top:12px}.ck h4{margin:0 0 8px;color:var(--red7);font-size:14px}.ck div{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--s7);padding:5px 0}.ck .ic{color:var(--red)}
+.kv{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--s1);font-size:13px}.kv:last-child{border:0}.kv span{color:var(--s5)}.kv strong{text-align:right}
+.map{height:138px;border-radius:14px;background:#ECFDF5;border:1px solid var(--s2);position:relative;overflow:hidden}
+.mp{position:absolute;transform:translate(-50%,-100%);display:flex;flex-direction:column;align-items:center;font-size:10px;font-weight:800;color:#fff}.mp span{padding:2px 7px;border-radius:6px;margin-bottom:3px}.mp i{width:13px;height:13px;border-radius:50%;border:2px solid #fff}
+.tk{background:#fff;border-radius:18px;border:1px solid var(--s2);box-shadow:0 8px 22px rgba(15,23,42,.08);overflow:hidden}
+.tt{background:var(--t7);color:#fff;padding:14px;display:flex;justify-content:space-between;align-items:center}.tb{padding:10px 14px}.cut{border-top:2px dashed var(--s2);margin:0 10px}
+.cg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.cc2{background:var(--t0);border:1px solid var(--t1);color:var(--t9);padding:9px 10px;border-radius:10px;font-size:12px;font-weight:700;display:flex;gap:6px;align-items:center}
+.note{margin-top:10px;background:var(--s1);padding:9px 11px;border-radius:10px;font-size:11.5px;color:var(--s7);line-height:1.5}
+.act{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.act .btn.w{grid-column:1/3;background:var(--gr);color:#fff}
+.chips{display:flex;gap:6px;margin-bottom:12px;overflow-x:auto}.chips button{min-height:44px;padding:0 18px;border-radius:22px;border:1.5px solid var(--t7);background:#fff;color:var(--t7);font:700 13px inherit;font-family:inherit;cursor:pointer}.chips button.on{background:var(--t7);color:#fff}
+.sf{display:flex;gap:8px;align-items:flex-start;font-size:12.5px;line-height:1.5;color:var(--s7);padding:5px 0}.sf .ic{color:var(--t7);margin-top:1px}
+.foot{background:#fff;border-top:1px solid var(--s2);padding:5px 12px;font-size:9.5px;color:var(--s5);line-height:1.45}.foot b{color:var(--red)}.foot .ur,.foot .ps{font-size:10px;line-height:1.75;direction:rtl}
+.nav{background:#fff;border-top:1px solid var(--s2);display:grid;grid-template-columns:repeat(4,1fr);padding:4px 6px}
+.nav button{min-height:54px;border:0;background:transparent;border-radius:12px;color:var(--s5);font:700 11px inherit;font-family:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}.nav button.on{color:var(--t7);background:var(--t0)}
+.toast{position:absolute;bottom:140px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:12px;font-size:12.5px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .25s;z-index:20;max-width:88%;text-align:center}.toast.show{opacity:1}
+</style></head><body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-cross" viewBox="0 0 24 24"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></symbol>
+<symbol id="i-camera" viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></symbol>
+<symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></symbol>
+<symbol id="i-mic" viewBox="0 0 24 24"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3zM19 10v2a7 7 0 0 1-14 0v-2M12 19v4M8 23h8"/></symbol>
+<symbol id="i-upload" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10zM9 12l2 2 4-4"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></symbol>
+<symbol id="i-nav" viewBox="0 0 24 24"><path d="M3 11l19-9-9 19-2-8-8-2z"/></symbol>
+<symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6L4 19a2 2 0 0 0 1.8 3h12.4A2 2 0 0 0 20 19l-6-10V3M7 15h10"/></symbol>
+<symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 13h8M8 17h8"/></symbol>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM9 22V12h6v10"/></symbol>
+<symbol id="i-hosp" viewBox="0 0 24 24"><path d="M3 21h18M5 21V7l7-4 7 4v14M10 21v-5h4v5M12 7v4M10 9h4"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
+<symbol id="i-cr" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></symbol>
+<symbol id="i-cl" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></symbol>
+<symbol id="i-cd" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></symbol>
+<symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0zM12 9v4M12 17h.01"/></symbol>
+<symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.5 8.5 0 0 1-3.8-.9L3 21l2-5.2A8.4 8.4 0 0 1 3 11.5 8.5 8.5 0 0 1 12 3a8.4 8.4 0 0 1 9 8.5z"/></symbol>
+<symbol id="i-print" viewBox="0 0 24 24"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M6 14h12v8H6z"/></symbol>
+<symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+<symbol id="i-share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="i-id" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="8" cy="11" r="2"/><path d="M14 10h4M14 14h4M5 16c.5-1.5 5.5-1.5 6 0"/></symbol>
+<symbol id="i-pill" viewBox="0 0 24 24"><path d="M10.5 20.5a5 5 0 0 1-7-7l10-10a5 5 0 0 1 7 7zM8.5 8.5l7 7"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></symbol>
+<symbol id="i-scan" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M7 12h10"/></symbol>
+<symbol id="i-mobile" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></symbol>
+<symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20z"/></symbol>
+<symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8zM6 12h3l2-3 2 5 1.5-2H18"/></symbol>
+</defs></svg>
+
+<div class="studio"><h1>SehatSahulat · 360×800 mobile app</h1><div class="tabs" id="tabs"></div></div>
+
+<div class="dev" id="dev">
+
+<!-- SPLASH -->
+<section class="flow" id="splash">
+ <div class="mark"><i class="ic" data-ic="cross" style="--s:52px"></i></div>
+ <h1>SehatSahulat</h1><div class="ur">صحت سہولت</div>
+ <p>Right Hospital. Right Queue. First Time.</p>
+ <div class="load"><i></i></div>
+</section>
+
+<!-- ONBOARDING -->
+<section class="flow" id="onb">
+ <div class="ob-top"><div class="lang" data-lang><button class="on" onclick="setLang('en',this)">EN</button><button onclick="setLang('ur',this)">اردو</button><button onclick="setLang('ps',this)">پښتو</button></div><button class="skip" onclick="go('login')">Skip</button></div>
+ <div class="slide on"><div class="art"><div class="big"><i class="ic" data-ic="scan" style="--s:52px"></i></div><div class="sm" style="top:18px;right:10px"><i class="ic" data-ic="file"></i></div><div class="sm" style="bottom:22px;left:6px"><i class="ic" data-ic="mic"></i></div></div>
+  <h2 data-i="o0">Show your slip or tell your symptoms</h2><p data-i="o0p">Take a photo of your referral slip or speak in Urdu, Pashto or English.</p></div>
+ <div class="slide"><div class="art"><div class="big"><i class="ic" data-ic="hosp" style="--s:52px"></i></div><div class="sm" style="top:18px;left:10px"><i class="ic" data-ic="clock"></i></div><div class="sm" style="bottom:22px;right:6px"><i class="ic" data-ic="pin"></i></div></div>
+  <h2 data-i="o1">Get the right department and OPD time</h2><p data-i="o1p">We guide you to the right ward in LRH, KTH or HMC, so you queue only once.</p></div>
+ <div class="slide"><div class="art"><div class="big" style="background:var(--red)"><i class="ic" data-ic="shield" style="--s:52px"></i></div><div class="sm" style="top:18px;right:10px;color:var(--red)"><i class="ic" data-ic="phone"></i></div><div class="sm" style="bottom:22px;left:6px"><i class="ic" data-ic="lock"></i></div></div>
+  <h2 data-i="o2">Emergency alert and zero storage</h2><p data-i="o2p">Danger signs open the 1122 screen straight away. Your photos and voice are never stored.</p></div>
+ <div class="ob-bot"><div class="dots" id="dots"><i class="on"></i><i></i><i></i></div><button class="btn bp" id="obn" onclick="obNext()"><span data-i="next">Next</span><i class="ic" data-ic="arrow"></i></button></div>
+</section>
+
+<!-- LOGIN -->
+<section class="flow" id="login"><div class="auth">
+ <div class="logo" style="width:48px;height:48px;border-radius:14px"><i class="ic" data-ic="cross" style="--s:26px"></i></div>
+ <h2 data-i="lt">Welcome to SehatSahulat</h2><p class="sub" data-i="ls">Enter your mobile number. We will send a 4-digit code.</p>
+ <div class="phone"><div class="cc"><i class="ic" data-ic="mobile" style="--s:18px"></i>+92</div><input class="in" id="num" type="tel" inputmode="numeric" placeholder="3XX XXXXXXX" value="300 1234567"></div>
+ <button class="btn bp" style="margin-top:14px" onclick="go('otp')"><span data-i="send">Send code</span></button>
+ <div class="or">or</div>
+ <button class="btn bo" onclick="go('home')"><i class="ic" data-ic="user"></i><span data-i="guest">Continue as guest</span></button>
+ <div class="safe" style="margin-top:auto"><i class="ic" data-ic="lock" style="--s:18px"></i><span>Your number is used only to send the code. Photos and voice notes are not stored on the server.</span></div>
+</div></section>
+
+<!-- OTP -->
+<section class="flow" id="otp"><div class="auth">
+ <button class="skip" style="align-self:flex-start;padding:0;display:flex;align-items:center;gap:4px" onclick="go('login')"><i class="ic" data-ic="cl"></i>Back</button>
+ <h2>Enter the code</h2><p class="sub">We sent a 4-digit code to +92 300 1234567.</p>
+ <div class="otp" id="otp4"><input maxlength="1" inputmode="numeric"><input maxlength="1" inputmode="numeric"><input maxlength="1" inputmode="numeric"><input maxlength="1" inputmode="numeric"></div>
+ <button class="btn bp" onclick="go('home')">Verify and continue</button>
+ <div style="text-align:center;font-size:13px;color:var(--s5);margin-top:16px">Resend code in 0:42</div>
+ <button class="skip" style="align-self:center;color:var(--t7)" onclick="go('login')">Change number</button>
+</div></section>
+
+<!-- APP SHELL -->
+<div class="shell" id="shell">
+ <header class="hdr">
+  <div class="brand"><div class="logo"><i class="ic" data-ic="cross" style="--s:20px"></i></div>SehatSahulat</div>
+  <div class="lang" data-lang><button class="on" onclick="setLang('en',this)">EN</button><button onclick="setLang('ur',this)">اردو</button><button onclick="setLang('ps',this)">پښتو</button></div>
+  <button class="sos" onclick="go('em')" aria-label="Emergency 1122"><i class="ic" data-ic="phone" style="--s:16px"></i>1122</button>
+ </header>
+
+ <!-- HOME -->
+ <main class="scr on" id="home">
+  <div class="hero"><span class="priv"><i class="ic" data-ic="lock" style="--s:16px"></i><span data-i="priv">No data stored on server</span></span>
+   <h2 data-i="h">Right Hospital. Right Queue. First Time.</h2><p data-i="p">Find your department and OPD time at LRH, KTH and HMC.</p></div>
+  <section class="card"><div class="cl"><h3><span class="n">1</span><span data-i="s1">Share your slip or symptoms</span></h3></div>
+   <div class="dz" onclick="toast('Slip scanner opened')"><i class="ic" data-ic="scan" style="--s:30px"></i><strong data-i="u1">Prescription or Referral Slip Photo</strong><span>Handwritten Urdu or English</span></div>
+   <div class="two"><button class="btn bp" onclick="toast('Camera ready')"><i class="ic" data-ic="camera"></i>Take / Upload</button><button class="btn bo" onclick="toast('Gallery opened')"><i class="ic" data-ic="image"></i>Files / Gallery</button></div></section>
+  <section class="card"><div class="cl"><h3><span class="n">2</span><span data-i="s2">Voice Note (Urdu, Pashto or English)</span></h3></div>
+   <div class="two" style="margin-top:0"><button class="btn bd" id="rb" onclick="rec()"><i class="ic" data-ic="mic"></i><span id="rl">Record</span></button><button class="btn bo" onclick="toast('Audio picker opened')"><i class="ic" data-ic="upload"></i>Upload Audio</button></div>
+   <textarea class="in" id="sym" placeholder="Or type symptoms / slip text: cough for 3 weeks · سینے میں درد · په سینه کې درد"></textarea></section>
+  <section class="card"><div class="cl"><h3><span class="n">3</span>Optional details</h3></div>
+   <div class="g2"><input class="in" type="number" placeholder="Age" value="54"><select class="in"><option>District: Lower Dir</option><option>Swat</option><option>Bajaur</option><option>Bannu</option><option>Peshawar</option></select></div>
+   <select class="in"><option>Hospital: Auto-detect from slip</option><option>LRH</option><option>KTH</option><option>HMC</option></select>
+   <button class="btn bp" style="margin-top:12px;min-height:60px;font-size:15px" onclick="check()">Check Department &amp; OPD Time<i class="ic" data-ic="arrow"></i></button></section>
+  <div class="sh">Quick Sample Cases</div>
+  <div class="sm" onclick="sample('A')"><div class="l"><div class="bx" style="background:var(--t0);color:var(--t7)"><i class="ic" data-ic="file"></i></div><div><strong>Case A · Chest Clinic Slip</strong><span class="d">Pulmonology OPD</span></div></div><span class="pill pn">Next OPD Day</span></div>
+  <div class="sm" onclick="sample('B')"><div class="l"><div class="bx" style="background:var(--red1);color:var(--red)"><i class="ic" data-ic="mic"></i></div><div><strong>Case B · Chest Pain Voice</strong><span class="d">Emergency 1122 override</span></div></div><span class="pill pr">Emergency</span></div>
+  <div class="sm" onclick="sample('C')"><div class="l"><div class="bx" style="background:var(--am1);color:var(--am)"><i class="ic" data-ic="eye"></i></div><div><strong>Case C · Unreadable Slip</strong><span class="d">Help Desk review</span></div></div><span class="pill pa">Help Desk</span></div>
+  <div class="card" style="background:var(--t0);border-color:#5EEAD4;margin-top:14px"><h3 style="margin:0 0 6px;font-size:14px;display:flex;gap:8px;align-items:center;color:var(--t8)"><i class="ic" data-ic="shield"></i>Responsible AI &amp; Zero-Storage Privacy</h3><div style="font-size:12.5px;color:var(--s7);line-height:1.55">Photos and voice are processed in memory and cleared on reset. Red-flag checks run as fixed code before any AI routing.</div><button class="btn bo" style="min-height:48px;margin-top:10px" onclick="go('dir')">Read safeguards</button></div>
+  <div class="card"><h3 style="margin:0 0 6px;font-size:14px;display:flex;gap:8px;align-items:center"><i class="ic" data-ic="chat"></i>Ask SehatSahulat AI</h3><div style="font-size:12.5px;color:var(--s5);margin-bottom:8px">Ask where to go or what to bring.</div><div style="display:flex;gap:8px"><input class="in" placeholder="What should I bring?" style="min-height:48px"><button class="btn bp" style="width:56px;min-height:48px;padding:0" aria-label="Ask" onclick="toast('Bring CNIC, old reports, slip and medicines')"><i class="ic" data-ic="arrow"></i></button></div></div>
+ </main>
+
+ <!-- EMERGENCY -->
+ <main class="scr em" id="em">
+  <span class="pill" style="background:rgba(255,255,255,.2);color:#fff;font-size:12px"><i class="ic" data-ic="alert" style="--s:15px"></i>Red flag detected</span>
+  <h2>Possible emergency. Go to the Emergency Department now.</h2>
+  <p style="margin:0;font-size:14px;line-height:1.45">Do <b>not</b> wait in the OPD queue. Call Rescue 1122.</p>
+  <div class="lb ur" dir="rtl">ممکنہ ایمرجنسی۔ فوراً ایمرجنسی ڈیپارٹمنٹ جائیں۔ او پی ڈی کی قطار میں انتظار نہ کریں۔ ریسکیو 1122 کو کال کریں۔</div>
+  <div class="lb ps" dir="rtl">ښايي بېړنی حالت وي. سمدلاسه بېړنۍ څانګې ته لاړ شئ. د OPD په کتار کې انتظار مه کوئ. ریسکیو 1122 ته زنګ ووهئ.</div>
+  <button class="btn call" onclick="toast('Dialing Rescue 1122…')"><i class="ic" data-ic="phone" style="--s:24px"></i>Call Rescue 1122</button>
+  <button class="btn erb" onclick="toast('Opening map to nearest ER')"><i class="ic" data-ic="pin"></i>Navigate to Nearest ER</button>
+  <div class="ck"><h4>What to tell the doctor / rescue team</h4><div><i class="ic" data-ic="check" style="--s:16px"></i>Main symptom and when it started</div><div><i class="ic" data-ic="check" style="--s:16px"></i>Age and known conditions</div><div><i class="ic" data-ic="check" style="--s:16px"></i>Medicines taken in the last 6 hours</div><div><i class="ic" data-ic="check" style="--s:16px"></i>Where you are right now</div></div>
+ </main>
+
+ <!-- RESULT -->
+ <main class="scr" id="res">
+  <div class="card" id="hr" style="display:none;background:#FFFBEB;border-color:#F59E0B">
+   <div style="color:var(--am);font-weight:800;font-size:13.5px;margin-bottom:6px;display:flex;gap:8px;align-items:center"><i class="ic" data-ic="alert"></i>Please confirm with the help desk</div>
+   <p style="margin:0 0 10px;font-size:12.5px;color:#78350F">Handwriting confidence is <b>42%</b>. Choose a department or show the slip at the help desk.</p>
+   <select class="in" onchange="toast('Department updated')"><option>Select department manually…</option><option>Pulmonology / Chest</option><option>General Medicine</option><option>Cardiology</option><option>Orthopedics</option><option>ENT</option></select></div>
+  <section class="card" style="border:2px solid var(--t6)">
+   <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:6px"><span class="pill pn"><i class="ic" data-ic="clock" style="--s:14px"></i>Next OPD Day · Wed 2 Dec</span><b id="cf" style="font-size:11px;color:var(--s5)">94% match</b></div>
+   <h2 style="margin:0 0 2px;font-size:19px">Lady Reading Hospital (LRH)</h2><div style="font-size:12px;color:var(--s5);margin-bottom:6px">Soekarno Chowk, Peshawar</div>
+   <div class="kv"><span>Department</span><strong>Pulmonology / Chest</strong></div>
+   <div class="kv"><span>Urdu · Pashto</span><strong style="font-size:13px"><span class="ur">امراضِ سینہ</span> · <span class="ps">د سینې ناروغۍ</span></strong></div>
+   <div class="kv"><span>Ward &amp; Floor</span><strong>Chest OPD · Ground</strong></div>
+   <div class="kv"><span>OPD days &amp; time</span><strong>Mon, Wed, Fri · 08:00–13:00</strong></div>
+   <div class="kv"><span>Entry gate</span><strong>Gate 2</strong></div>
+   <div style="font-size:11px;color:var(--s5);padding-top:6px;display:flex;gap:6px;align-items:center;flex-wrap:wrap"><i class="ic" data-ic="check" style="--s:14px;color:var(--gr)"></i>Last verified 15 Nov 2026 · LRH OPD notice <span class="pill pa" style="padding:2px 8px">Sample data</span></div></section>
+  <section class="card"><div class="cl"><h3><i class="ic" data-ic="nav"></i>Campus route &amp; lab</h3></div>
+   <div class="map"><svg width="100%" height="100%" viewBox="0 0 316 138"><path d="M0 108 Q130 88 316 112" stroke="#CBD5E1" stroke-width="14" fill="none"/><path d="M68 102 L152 60 L242 80" stroke="#0F766E" stroke-width="3.5" stroke-dasharray="6 4" fill="none"/></svg>
+    <div class="mp" style="left:22%;top:78%"><span style="background:#0F172A">Gate 2</span><i style="background:#0F172A"></i></div>
+    <div class="mp" style="left:48%;top:44%"><span style="background:#0F766E">Chest OPD</span><i style="background:#0F766E"></i></div>
+    <div class="mp" style="left:77%;top:60%"><span style="background:#B45309">Lab</span><i style="background:#D97706"></i></div></div>
+   <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:10px"><button class="btn bp" style="font-size:12px;padding:0 4px" onclick="toast('Directions to Gate 2')">Gate</button><button class="btn bp" style="font-size:12px;padding:0 4px" onclick="toast('Directions to Ward')">Ward</button><button class="btn bo" style="font-size:12px;padding:0 4px" onclick="toast('Finding nearest lab')"><i class="ic" data-ic="flask" style="--s:16px"></i>Lab</button></div></section>
+  <details class="card"><summary style="font-size:13.5px;font-weight:700;color:var(--t7);cursor:pointer;min-height:44px;display:flex;align-items:center;gap:8px"><i class="ic" data-ic="eye"></i>How the AI decided</summary>
+   <div class="kv"><span>Extracted text</span><strong>“Refer to Chest Clinic”</strong></div><div class="kv"><span>Department</span><strong>Pulmonology</strong></div><div class="kv"><span>Confidence</span><strong>94%</strong></div><div class="kv"><span>Red-flag status</span><strong style="color:var(--gr)">Passed</strong></div><div class="kv"><span>Data source</span><strong>LRH notice (sample)</strong></div></details>
+  <button class="btn bp" onclick="go('slip')">Generate bilingual OPD slip<i class="ic" data-ic="arrow"></i></button>
+ </main>
+
+ <!-- SLIP -->
+ <main class="scr" id="slip">
+  <div class="tk"><div class="tt"><div><div style="font-size:11px;opacity:.85">SEHATSAHULAT OPD SLIP</div><b style="font-size:16px">SS-20261201-0042</b></div><span class="pill" style="background:rgba(255,255,255,.2);color:#fff">1 Dec 2026</span></div>
+   <div class="tb"><div class="kv"><span>Patient</span><strong>Age 54 · Lower Dir</strong></div><div class="kv"><span>Hospital</span><strong>Lady Reading Hospital</strong></div>
+    <div class="kv"><span>اردو</span><strong class="ur" style="font-size:13px">لیڈی ریڈنگ ہسپتال، پشاور</strong></div><div class="kv"><span>پښتو</span><strong class="ps" style="font-size:13px">د لیډي ریډنګ روغتون، پېښور</strong></div>
+    <div class="kv"><span>Department</span><strong>Pulmonology / Chest</strong></div><div class="kv"><span>شعبہ · څانګه</span><strong style="font-size:13px"><span class="ur">امراضِ سینہ</span> · <span class="ps">د سینې ناروغۍ</span></strong></div></div>
+   <div class="cut"></div>
+   <div class="tb"><div class="kv"><span>Visit</span><strong style="color:var(--t7)">Wed 2 Dec · 08:00 AM</strong></div><div class="kv"><span>Gate · Ward · Floor</span><strong>Gate 2 · Chest OPD · G</strong></div><div class="kv"><span>Nearest lab</span><strong>LRH Central Lab</strong></div>
+    <div style="margin-top:10px;font-size:12.5px;font-weight:800">Bring with you</div>
+    <div class="cg"><div class="cc2"><i class="ic" data-ic="id" style="--s:16px"></i>CNIC</div><div class="cc2"><i class="ic" data-ic="file" style="--s:16px"></i>Old Reports</div><div class="cc2"><i class="ic" data-ic="scan" style="--s:16px"></i>This Slip</div><div class="cc2"><i class="ic" data-ic="pill" style="--s:16px"></i>Medicines</div></div>
+    <div class="note"><b>Note:</b> Urdu and Pashto lines are AI-translated. Please confirm at the reception desk.<div class="ps" dir="rtl" style="color:var(--ink)">دا ژباړه د AI لخوا شوې ده، مهرباني وکړئ په استقبالیه کې یې تایید کړئ.</div></div></div></div>
+  <div class="act"><button class="btn bp" onclick="toast('Saving PDF…')"><i class="ic" data-ic="print"></i>Print / PDF</button><button class="btn bo" onclick="toast('Downloaded .ics file')"><i class="ic" data-ic="cal"></i>Calendar</button><button class="btn w" onclick="toast('Opening WhatsApp…')"><i class="ic" data-ic="share"></i>Share via WhatsApp</button></div>
+ </main>
+
+ <!-- DIRECTORY -->
+ <main class="scr" id="dir">
+  <div class="chips"><button class="on" onclick="flt('all',this)">All</button><button onclick="flt('LRH',this)">LRH</button><button onclick="flt('KTH',this)">KTH</button><button onclick="flt('HMC',this)">HMC</button></div>
+  <div class="card" data-h="LRH"><div class="cl"><b>Lady Reading Hospital</b><span class="pill pt"><i class="ic" data-ic="check" style="--s:12px"></i>Verified</span></div><div style="font-size:12px;color:var(--s5)">Soekarno Chowk · Cardiology, Pulmonology, Medicine, ENT</div><div class="kv"><span>Morning OPD</span><strong>08:00–13:00</strong></div><div class="kv"><span>Last verified</span><strong>15 Nov 2026 (sample)</strong></div></div>
+  <div class="card" data-h="KTH"><div class="cl"><b>Khyber Teaching Hospital</b><span class="pill pt"><i class="ic" data-ic="check" style="--s:12px"></i>Verified</span></div><div style="font-size:12px;color:var(--s5)">University Road · Cardiology, Chest, Medicine, Eye</div><div class="kv"><span>Morning OPD</span><strong>08:30–13:30</strong></div><div class="kv"><span>Last verified</span><strong>15 Nov 2026 (sample)</strong></div></div>
+  <div class="card" data-h="HMC"><div class="cl"><b>Hayatabad Medical Complex</b><span class="pill pa">Check first</span></div><div style="font-size:12px;color:var(--s5)">Phase 4, Hayatabad · Cardiology, Chest, Medicine</div><div class="kv"><span>Morning OPD</span><strong>08:00–13:00</strong></div><div class="kv"><span>Last verified</span><strong>Pending</strong></div></div>
+  <div class="card" style="background:var(--t0);border-color:#5EEAD4"><h3 style="margin:0 0 6px;font-size:14px;display:flex;gap:8px;align-items:center;color:var(--t8)"><i class="ic" data-ic="shield"></i>Safety &amp; AI</h3>
+   <div class="sf"><i class="ic" data-ic="check" style="--s:16px"></i><span><b>Fixed red-flag rules:</b> emergency words open 1122 in code, before routing.</span></div>
+   <div class="sf"><i class="ic" data-ic="check" style="--s:16px"></i><span><b>Human in the loop:</b> unclear slips go to the help desk.</span></div>
+   <div class="sf"><i class="ic" data-ic="check" style="--s:16px"></i><span><b>Zero server storage:</b> nothing is saved.</span></div>
+   <div class="sf"><i class="ic" data-ic="check" style="--s:16px"></i><span><b>Not a diagnosis:</b> navigation guidance only.</span></div></div>
+ </main>
+
+ <div class="foot">This tool only guides navigation. It does not replace a doctor’s diagnosis. In an emergency call <b>1122</b>.
+  <div class="ur">یہ ٹول صرف رہنمائی کے لیے ہے، ڈاکٹر کی تشخیص کا متبادل نہیں۔ ایمرجنسی میں 1122 پر کال کریں۔</div>
+  <div class="ps">دا وسیله یوازې لارښوونه کوي، د ډاکټر د تشخیص بدیل نه دی. په بېړني حالت کې 1122 ته زنګ ووهئ.</div></div>
+ <nav class="nav" id="nav"><button class="on" onclick="go('home')"><i class="ic" data-ic="home"></i>Home</button><button onclick="go('res')"><i class="ic" data-ic="nav"></i>Route</button><button onclick="go('slip')"><i class="ic" data-ic="file"></i>OPD Slip</button><button onclick="go('dir')"><i class="ic" data-ic="hosp"></i>Hospitals</button></nav>
+</div>
+<div class="toast" id="toast"></div>
+</div>
+
+<script>
+document.querySelectorAll('[data-ic]').forEach(e=>e.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-'+e.dataset.ic+'"/></svg>');
+const FL=['splash','onb','login','otp'],AP=['home','em','res','slip','dir'],ALL=[...FL,...AP];
+const NM={splash:'Splash',onb:'Onboarding',login:'Login',otp:'OTP',home:'Home',em:'Emergency',res:'OPD Result',slip:'OPD Slip',dir:'Directory'};
+const tabs=document.getElementById('tabs');ALL.forEach(k=>{const b=document.createElement('button');b.textContent=NM[k];b.dataset.k=k;b.onclick=()=>go(k);tabs.appendChild(b)});
+let st;function go(k){clearTimeout(st);FL.forEach(f=>document.getElementById(f).classList.toggle('on',f==k));
+const app=AP.includes(k);document.getElementById('shell').classList.toggle('on',app);AP.forEach(a=>document.getElementById(a).classList.toggle('on',a==k));
+tabs.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.k==k));
+const m={home:0,res:1,slip:2,dir:3};document.querySelectorAll('#nav button').forEach((b,j)=>b.classList.toggle('on',m[k]===j));
+if(app)document.getElementById(k).scrollTop=0;if(k=='splash')st=setTimeout(()=>go('onb'),2400)}
+let ob=0;function obNext(){const s=document.querySelectorAll('.slide');if(ob==2){go('login');ob=0;showOb();return}ob++;showOb()}
+function showOb(){document.querySelectorAll('.slide').forEach((s,i)=>s.classList.toggle('on',i==ob));document.querySelectorAll('#dots i').forEach((d,i)=>d.classList.toggle('on',i==ob))}
+const L={en:{o0:'Show your slip or tell your symptoms',o0p:'Take a photo of your referral slip or speak in Urdu, Pashto or English.',o1:'Get the right department and OPD time',o1p:'We guide you to the right ward in LRH, KTH or HMC, so you queue only once.',o2:'Emergency alert and zero storage',o2p:'Danger signs open the 1122 screen straight away. Your photos and voice are never stored.',next:'Next',lt:'Welcome to SehatSahulat',ls:'Enter your mobile number. We will send a 4-digit code.',send:'Send code',guest:'Continue as guest',priv:'No data stored on server',h:'Right Hospital. Right Queue. First Time.',p:'Find your department and OPD time at LRH, KTH and HMC.',s1:'Share your slip or symptoms',u1:'Prescription or Referral Slip Photo',s2:'Voice Note (Urdu, Pashto or English)'},
+ur:{o0:'اپنی پرچی دکھائیں یا علامات بتائیں',o0p:'ریفرل پرچی کی تصویر لیں یا اردو، پشتو یا انگریزی میں بولیں۔',o1:'صحیح شعبہ اور او پی ڈی کا وقت معلوم کریں',o1p:'ہم آپ کو LRH، KTH یا HMC میں صحیح وارڈ تک پہنچاتے ہیں۔',o2:'ایمرجنسی الرٹ اور کوئی ڈیٹا محفوظ نہیں',o2p:'خطرے کی علامات پر فوراً 1122 اسکرین کھل جاتی ہے۔',next:'آگے',lt:'صحت سہولت میں خوش آمدید',ls:'اپنا موبائل نمبر لکھیں۔ ہم 4 ہندسوں کا کوڈ بھیجیں گے۔',send:'کوڈ بھیجیں',guest:'مہمان کے طور پر جاری رکھیں',priv:'سرور پر کوئی ڈیٹا محفوظ نہیں',h:'صحیح ہسپتال۔ صحیح قطار۔ پہلی بار۔',p:'LRH، KTH اور HMC میں اپنا شعبہ اور او پی ڈی کا وقت معلوم کریں۔',s1:'اپنی پرچی یا علامات بتائیں',u1:'ڈاکٹر کی پرچی یا ریفرل سلپ کی تصویر',s2:'آواز میں بتائیں (اردو، پشتو یا انگریزی)'},
+ps:{o0:'خپله نسخه وښایاست یا نښې ووایاست',o0p:'د ریفرل نسخې عکس واخلئ یا په پښتو، اردو یا انګلیسي ووایاست.',o1:'سمه څانګه او د OPD وخت ومومئ',o1p:'موږ تاسو په LRH، KTH یا HMC کې سم وارډ ته رهنمایي کوو.',o2:'بېړنی خبرتیا او هیڅ معلومات نه خوندي کیږي',o2p:'د خطر نښې سمدلاسه د 1122 پاڼه پرانیزي.',next:'بل',lt:'صحت سهولت ته ښه راغلاست',ls:'خپل موبایل نمبر ولیکئ. موږ به ۴ عددي کوډ ولیږو.',send:'کوډ ولیږئ',guest:'د میلمه په توګه دوام ورکړئ',priv:'په سرور کې هیڅ معلومات نه خوندي کیږي',h:'سم روغتون. سم کتار. په لومړي ځل.',p:'په LRH، KTH او HMC کې خپله څانګه او د OPD وخت ومومئ.',s1:'خپله نسخه یا نښې شریکې کړئ',u1:'د ډاکټر نسخه یا ریفرل پاڼې عکس',s2:'غږیز یادښت (اردو، پښتو یا انګلیسي)'}};
+function setLang(k,b){document.querySelectorAll('[data-lang] button').forEach(x=>x.classList.toggle('on',x.textContent==b.textContent));
+document.querySelectorAll('[data-i]').forEach(e=>{const v=L[k][e.dataset.i];if(!v)return;e.textContent=v;e.className=k=='ur'?'ur':k=='ps'?'ps':'';e.dir=k=='en'?'ltr':'rtl'})}
+let r=false;function rec(){r=!r;rb.classList.toggle('rec',r);rl.textContent=r?'Listening… tap to stop':'Record';if(!r){sym.value='Cough and mild breathlessness for 3 weeks';toast('Voice note transcribed')}}
+const RF=['chest pain','can’t breathe','cant breathe','unconscious','seizure','stroke','heavy bleeding','fainting','سینے میں','فالج','دورہ','په سینه'];
+function check(){const t=sym.value.toLowerCase();if(RF.some(k=>t.includes(k))){go('em');return}hr.style.display='none';cf.textContent='94% match';go('res')}
+function sample(c){if(c=='A'){sym.value='Refer to chest clinic, cough for 3 weeks';hr.style.display='none';cf.textContent='94% match';go('res')}else if(c=='B'){sym.value='سینے میں شدید درد اور سانس میں دشواری';go('em')}else{hr.style.display='block';cf.textContent='42% low confidence';go('res')}}
+function flt(h,b){b.parentNode.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');document.querySelectorAll('#dir [data-h]').forEach(c=>c.style.display=(h=='all'||c.dataset.h==h)?'':'none')}
+document.querySelectorAll('#otp4 input').forEach((e,i,a)=>e.addEventListener('input',()=>{if(e.value&&a[i+1])a[i+1].focus()}));
+let tm;function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');clearTimeout(tm);tm=setTimeout(()=>t.classList.remove('show'),2200)}
+go('splash');
+</script></body></html>
