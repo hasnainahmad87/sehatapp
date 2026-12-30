@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # SehatSahulat
 
 SehatSahulat is a bilingual OPD guidance UI: **right hospital, right queue,
@@ -81,3 +82,7 @@ flutter test
 and no authentication.** Camera, microphone, maps, PDF/calendar export,
 WhatsApp sharing, and AI answers are visual demo actions only. The app must not
 be used as a diagnosis or real emergency triage system.
+=======
+# sehatapp
+SehatApp - Healthcare Flutter Application
+>>>>>>> 294463538bcf16a48ed45f9fdb6daac66b7d1d04
